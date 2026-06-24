@@ -13,14 +13,20 @@ import java.util.logging.Logger;
 public class Database {
 
     protected Connection Conexion;
-    
-    // NOTA: Driver actualizado para la versión de MySQL 8.0+
-    private final String JDBCDriver = "com.mysql.cj.jdbc.Driver"; 
-    private final String URL = "jdbc:mysql://localhost:3306/basededatosiiproyecto"; 
 
-    private final String Usuario = "root";
-    // Asegúrate de que esta sea tu contraseña real de MySQL Workbench
-    private final String Contraseña = "12345"; 
+    // Driver JDBC de PostgreSQL.
+    private final String JDBCDriver = "org.postgresql.Driver";
+
+    // Datos de conexion. Se pueden sobreescribir con variables de entorno
+    // (DB_URL, DB_USER, DB_PASSWORD) para no exponer credenciales en el codigo.
+    private final String URL = getEnvOrDefault("DB_URL", "jdbc:postgresql://localhost:5432/basededatosiiproyecto");
+    private final String Usuario = getEnvOrDefault("DB_USER", "postgres");
+    private final String Contraseña = getEnvOrDefault("DB_PASSWORD", "postgres");
+
+    private static String getEnvOrDefault(String key, String defaultValue) {
+        String value = System.getenv(key);
+        return (value == null || value.isBlank()) ? defaultValue : value;
+    }
 
     public void Conectar() throws ClassNotFoundException {
         try {
