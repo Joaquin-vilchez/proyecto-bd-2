@@ -26,15 +26,14 @@ public class DAOClienteIMPLEMENT extends Database implements DAOCliente {
             //Comunicacion con la base de datos:
             this.Conectar();
             PreparedStatement st = this.Conexion.prepareStatement(
-                    "insert into cliente(ID_Cliente,Nombre_Cliente,SegundoNombre_Cliente,Apellido_Cliente,DNI_Cliente,Correo_Cliente,Telefono_Cliente,SegundoTelefono_Cliente) VALUES (?,?,?,?,?,?,?,?);");
-            st.setInt(1, cliente.getID_Cliente());
-            st.setString(2, cliente.getNombre_Cliente());
-            st.setString(3, cliente.getSegundoNombre_Cliente());
-            st.setString(4, cliente.getApellido_Cliente());
-            st.setString(5, cliente.getDNI_Cliente());
-            st.setString(6, cliente.getCorreo_Cliente());
-            st.setString(7, cliente.getTelefono_Cliente());
-            st.setString(8, cliente.getSegundoTelefono_Cliente());
+                    "insert into cliente(Nombre_Cliente,SegundoNombre_Cliente,Apellido_Cliente,DNI_Cliente,Correo_Cliente,Telefono_Cliente,SegundoTelefono_Cliente) VALUES (?,?,?,?,?,?,?);");
+            st.setString(1, cliente.getNombre_Cliente());
+            st.setString(2, cliente.getSegundoNombre_Cliente());
+            st.setString(3, cliente.getApellido_Cliente());
+            st.setString(4, cliente.getDNI_Cliente());
+            st.setString(5, cliente.getCorreo_Cliente());
+            st.setString(6, cliente.getTelefono_Cliente());
+            st.setString(7, cliente.getSegundoTelefono_Cliente());
 
             //Eejcutado y corte de la comunicacion con la base de datos:
             st.executeUpdate();
