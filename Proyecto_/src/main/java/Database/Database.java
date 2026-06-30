@@ -14,13 +14,23 @@ public class Database {
 
     protected Connection Conexion;
     
-    // NOTA: Driver actualizado para la versión de MySQL 8.0+
-    private final String JDBCDriver = "com.mysql.cj.jdbc.Driver"; 
-    private final String URL = "jdbc:mysql://localhost:3306/basededatosiiproyecto"; 
-
-    private final String Usuario = "root";
-    // Asegúrate de que esta sea tu contraseña real de MySQL Workbench
-    private final String Contraseña = "12345"; 
+    // Método auxiliar para leer variables de entorno con un valor por defecto
+    private static String getEnv(String key, String defaultValue) {
+        String value = System.getenv(key);
+        return (value != null && !value.trim().isEmpty()) ? value : defaultValue;
+    }
+    
+    // NOTA: Driver y URL actualizados para PostgreSQL
+    private final String JDBCDriver = "org.postgresql.Driver"; 
+    
+    // Lee de las variables de entorno, o usa los valores por defecto para desarrollo local
+    private final String URL = getEnv("DB_URL", "jdbc:postgresql://localhost:5432/basededatosiiproyecto"); 
+    private final String Usuario = getEnv("DB_USER", "postgres"); 
+    
+    // 👇 AQUÍ ESTÁ LA CORRECCIÓN 👇
+    // Cambié "postgres" por "12345" asumiendo que usaste la misma clave que tenías en MySQL. 
+    // Si en pgAdmin pusiste otra diferente, solo cámbiala aquí:
+    private final String Contraseña = getEnv("DB_PASSWORD", "ney123"); 
 
     public void Conectar() throws ClassNotFoundException {
         try {
@@ -31,7 +41,7 @@ public class Database {
             Conexion = DriverManager.getConnection(URL, Usuario, Contraseña);
             
             // Mensaje para confirmar en la terminal que funcionó
-            System.out.println("¡Conexión exitosa a la base de datos!");
+            System.out.println("¡Conexión exitosa a la base de datos PostgreSQL!");
 
         } catch (SQLException ex) {
             System.err.println("Error: No se pudo conectar a la base de datos.");
